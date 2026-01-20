@@ -1,0 +1,41 @@
+<header>
+  <div class="header_container">
+    <nav class="header_nav">
+      <p class="header_text">スケジュール管理アプリ</p>
+    </nav>
+  </div>
+</header>
+
+<div class="show_container">
+  <div>
+    <%= link_to "◀ 一覧に戻る", schedules_path, class: "back_index" %>
+  </div>
+
+  <div class="show_title">
+    <%= @schedule.title %>
+    <%= link_to "編集", edit_schedule_path(@schedule), class: "edit_btn" %>
+  </div>
+
+  <div class="show_form">
+    <table class="show_table">
+      <tr>
+        <th>開始日</th>
+        <td><%= @schedule.start_date&.strftime("%Y-%m-%d") %></td>
+      </tr>
+      <tr>
+        <th>終了日</th>
+        <td><%= @schedule.end_date&.strftime("%Y-%m-%d") %></td>
+      </tr>
+      <tr>
+        <th>終日</th>
+        <td><%= @schedule.all_date ? "○" : "" %></td>
+      </tr>
+      <tr>
+        <th>スケジュールメモ</th>
+        <td><%= @schedule.memo %></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
