@@ -1,0 +1,52 @@
+<header>
+  <div class="header_container">
+    <nav class="header_nav">
+      <p class="header_text">スケジュール管理アプリ</p>
+    </nav>
+  </div>
+</header>
+
+<div class="input_container">
+  <p class="title_text">予定の新規追加</p>
+
+  <div class="input_form">
+    <%= form_with model: @schedule do |f| %>
+      <%= f.label :title ,"タイトル", class: "required_label" %>
+      <%= f.text_field :title, placeholder: "タイトル", class: "input_field" %>
+      <%= render "shared/error", obj: @schedule, field: :title %>
+
+      <div class="date_group">
+        <div class="date_item">
+          <%= f.label :start_date ,"開始日", class: "required_label" %>
+          <%= f.date_field :start_date, class: "input_field" %>
+          <%= render "shared/error", obj: @schedule, field: :start_date %>
+        </div>
+        <div class="date_item">
+          <%= f.label :end_date ,"終了日", class: "required_label" %>
+          <%= f.date_field :end_date, class: "input_field" %>
+          <%= render "shared/error", obj: @schedule, field: :end_date %>
+        </div>
+      </div>
+
+      <div class="checkbox_group">
+        <%= f.label :all_date ,"終日の場合はチェックを入れます" %>
+        <%= f.check_box :all_date, class: "checkbox" %>
+      </div>
+
+      <%= f.label :memo ,"スケジュールメモ" %>
+      <%= f.text_area :memo, placeholder: "メモを入力する", class: "input_area" %>
+      <%= render "shared/error", obj: @schedule, field: :memo %>
+
+      <div class="form_actions">
+        <%= f.submit "保存", class: "submit_btn" %>
+        <%= link_to "キャンセル", schedules_path, class: "cancel_btn" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="notification">
+  <% if flash[:alert] %>
+    <p class="alert"><%= flash[:alert] %></p>
+  <% end %>
+</div>

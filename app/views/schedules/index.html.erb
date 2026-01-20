@@ -1,0 +1,61 @@
+<header>
+  <div class="header_container">
+    <nav class="header_nav">
+      <p class="header_text">スケジュール管理アプリ</p>
+    </nav>
+  </div>
+</header>
+
+<div class="main_container">
+  <div class="index_title">
+    <p class="title_text">予定一覧</p>
+    <p><%= link_to "新規追加", new_schedule_path, class: "btn" %></p>
+  </div>
+  
+  <div class="table-responsive">
+    <table class="index_table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>タイトル</th>
+          <th>開始日</th>
+          <th>終了日</th>
+          <th>終日</th>
+          <th>更新日時</th>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @schedules.each do |schedule| %>
+          <tr>
+            <td><%= schedule.id %></td>
+            <td><%= schedule.title %></td>
+            <td><%= schedule.start_date&.strftime("%Y-%m-%d") %></td>
+            <td><%= schedule.end_date&.strftime("%Y-%m-%d") %></td>
+            <td><%= schedule.all_date ? "○" : "" %></td>
+            <td><%= schedule.updated_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td><%= link_to "詳細", schedule_path(schedule) %></td>
+            <td><%= link_to "編集", edit_schedule_path(schedule) %></td>
+            <td><%= link_to "削除", schedule_path(schedule), data: { turbo_method: :delete, turbo_confirm: "「#{schedule.title}」を本当に削除しますか？この操作は取り消せません" } %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="index_container">
+    <div class="footer_container">
+      <p>予定合計 <strong><%= @schedule_count %></strong> 件</p>
+      <p class="footer_date">本日の日付 <%= Date.current.strftime("%Y/%m/%d") %></p>
+    </div>
+  </footer>
+</div>
+
+<div class="notification">
+  <% if flash[:notice] %>
+    <p class="notice"><%= flash[:notice] %></p>
+  <% end %>
+</div>

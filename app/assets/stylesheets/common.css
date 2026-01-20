@@ -1,0 +1,326 @@
+body {
+  margin: 0;
+  background-color: #f6f6f6;
+  color: #333;
+  font-family: "Yu Gothic Medium", "游ゴシック Medium", YuGothic, "游ゴシック体", "ヒラギノ角ゴ Pro W3", "メイリオ", sans-serif;
+}
+
+/* flash */
+.notification {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.notice {
+  background-color: black;
+  color: white;
+  font-size: 14px;
+  padding: 15px 40px;
+  border-radius: 4px;
+}
+
+.alert {
+  background-color: #ff4747;
+  color: white;
+  font-size: 14px;
+  margin-top: 100px;
+  padding: 15px 40px;
+  border-radius: 4px;
+}
+
+/*index.htmlのcss */
+.header_container {
+  background-color: #1c1d3b;
+  height: 50px;
+  margin-bottom: 20px;
+}
+
+.header_nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header_text {
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.main_container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.index_title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.title_text {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.index_title .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background-color: #2962ff;
+  border-radius: 4px;
+  height: 45px;
+  width: 120px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.index_title .btn:hover {
+  opacity: 0.9;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.index_table {
+  width: 100%;
+  font-size: 14px;
+  line-height: 18px;
+  border-collapse: separate;
+  border-spacing: 0 1px;
+}
+
+.index_table a {
+  color: #2962ff;
+  text-decoration: none;
+}
+
+.index_table thead tr {
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.index_table thead th {
+  padding: 10px 10px 10px 0;
+  word-break: keep-all;
+}
+
+.index_table tbody tr {
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 20px 16px;
+}
+
+.index_table tbody td {
+  padding: 20px 16px;
+  word-break: keep-all;
+}
+
+.footer_container {
+  background-color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  margin-top: 40px;
+  padding: 6px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+
+.footer_date {
+  font-size: 14px;
+  color: gray;
+}
+
+/* new.htmlのcss */
+.input_container {
+  max-width: 650px;
+  height: 500px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.input_form {
+  background-color: white;
+  border-radius: 4px;
+  padding: 15px 30px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.input_form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 0;
+}
+
+.date_group {
+  display: flex;
+  gap: 20px;
+}
+
+.date_item {
+  flex: 1;
+}
+
+.input_field {
+  width: 100%;
+  height: 45px;
+  padding-left: 14px;
+  font-size: 14px;
+  border: 1px solid rgb(199, 198, 198);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.input_area {
+  width: 100%;
+  height: 120px;
+  padding: 14px;
+  font-size: 14px;
+  border: 1px solid rgb(199, 198, 198);
+  border-radius: 4px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.required_label::after {
+  content: "*";
+  color: rgb(255, 51, 0);
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+.input_field:focus,
+.input_area:focus {
+  border-color: rgb(124, 170, 255);
+  outline: none;
+}
+
+.checkbox_group {
+  display: flex;
+  justify-content: start;
+  flex-direction: row-reverse;
+  gap: 8px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.checkbox_group label {
+  font-weight: 500;
+}
+
+.checkbox {
+  transform: scale(1.3);
+}
+
+.form_actions {
+  display: flex;
+  justify-content: end;
+  flex-direction: row-reverse;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.submit_btn {
+  background-color: #2962ff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel_btn {
+  color: black;
+  padding: 10px 20px;
+  border: 1px solid rgb(199, 198, 198);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.error_message {
+  color: #ff4949;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* show.htmlのcss */
+.show_container {
+  max-width: 640px;
+  height: fit-content;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.show_title {
+  font-size: 18px;
+  font-weight: 700;
+  width: 100%;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back_index {
+  color: #2962ff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.edit_btn {
+  color: #2962ff;
+  border: 1px solid #2962ff;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 30px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.show_form {
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin: 20px auto;
+  padding: 24px;
+}
+
+.show_table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+}
+
+.show_table th {
+  border: 1px solid rgb(221, 221, 221);
+  border-right: none;
+  background-color: #F7F9FC;
+  text-align: left;
+  padding-left: 1em;
+  width: 130px;
+  height: 55px;
+}
+
+.show_table td {
+  border: 1px solid rgb(221, 221, 221);
+  border-left: none;
+  padding: 18px 16px;
+}
+
